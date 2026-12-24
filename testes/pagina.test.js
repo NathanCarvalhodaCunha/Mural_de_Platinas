@@ -124,6 +124,6 @@ test("o que o navegador recebe só sabe ler", async () => {
   for (const escreve of ['"POST"', "method:", "/painel", "vercel.app"]) assert.ok(!programa.includes(escreve), escreve)
   for (const nome of await readdir("api")) {
     const metodos = Object.keys(await import(`../api/${nome}`))
-    assert.deepEqual(metodos, nome === "renovar.js" ? ["POST"] : ["GET"], nome)
+    assert.deepEqual(metodos, { "renovar.js": ["POST"], "pagina.js": ["GET", "HEAD"] }[nome] ?? ["GET"], nome)
   }
 })
