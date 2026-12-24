@@ -1,0 +1,827 @@
+@import "./base.css";
+
+/* A arte de fundo do perfil fica parada enquanto o mural corre por cima */
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.fundo > * {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, 1920px);
+  max-width: none;
+  height: max(100%, 1080px);
+  object-fit: cover;
+  object-position: top;
+  transform: translateX(-50%);
+}
+/* A arte fica inteira dos lados e mais escura atrás do texto, para ler bem com qualquer fundo */
+.fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.45) calc(50% - 480px), rgb(0 0 0 / 0.45) calc(50% + 480px), transparent);
+}
+
+.colunas {
+  display: grid;
+  grid-template: "principal cima" auto "principal baixo" 1fr / minmax(0, 1fr) 288px;
+  column-gap: 12px;
+}
+.colunas > section,
+.lado-principal {
+  grid-area: principal;
+  align-self: start;
+}
+.lado-cima {
+  grid-area: cima;
+}
+.lado-baixo {
+  grid-area: baixo;
+}
+
+/* ---- Alto do perfil */
+.perfil {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr) 288px;
+  column-gap: 34px;
+  padding: 32px 0 34px 18px;
+}
+.retrato {
+  position: relative;
+  width: 164px;
+  height: 164px;
+}
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.moldura {
+  position: absolute;
+  inset: -18px;
+  width: 200px;
+  max-width: none;
+  height: 200px;
+}
+.apresenta h1 {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.3;
+}
+.apresenta p {
+  max-width: 46ch;
+  margin-top: 6px;
+  color: var(--texto);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.nivel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 32px;
+}
+.nivel span {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 5px;
+  border: 2px solid;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+}
+.insignia,
+.vizinha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 3px;
+  background: var(--quadro);
+  transition: background-color 0.12s;
+}
+.insignia:hover,
+.vizinha:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.insignia .capa,
+.vizinha .capa {
+  flex: none;
+  width: 116px;
+  font-size: 11px;
+}
+.insignia > :last-child,
+.vizinha > :last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.insignia b,
+.vizinha b {
+  color: #fff;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.insignia small,
+.vizinha small {
+  color: var(--suave);
+}
+
+/* ---- Lateral */
+.estado {
+  padding: 4px 10px 14px;
+  color: var(--estado);
+  font-size: 20px;
+  font-weight: 300;
+}
+.anos {
+  margin-bottom: 20px;
+}
+.anos a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 10px;
+  color: var(--texto);
+}
+.anos b,
+.anos i {
+  font-style: normal;
+  font-weight: inherit;
+}
+.anos span {
+  font-size: 24px;
+  font-weight: 200;
+  line-height: 1.3;
+}
+.anos a:hover,
+.anos a:hover span,
+.anos a[aria-current],
+.anos a[aria-current] span {
+  color: #fff;
+}
+.anos a[aria-current] {
+  box-shadow: inset 3px 0 var(--azul);
+}
+
+.linhas a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+  border-radius: 2px;
+}
+.linhas a:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.linha-texto {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.linha-texto b {
+  color: #fff;
+  font-weight: 500;
+}
+.linha-texto small {
+  color: var(--suave);
+}
+.linha-valor {
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 300;
+  white-space: nowrap;
+}
+/* A lateral acompanha a rolagem: inteira se couber na tela, ou só os recordes */
+.acompanha {
+  display: contents;
+}
+.acompanha > :last-child {
+  position: sticky;
+  top: 12px;
+}
+@media (min-height: 880px) {
+  .acompanha {
+    display: block;
+    position: sticky;
+    top: 12px;
+  }
+  .acompanha > :last-child {
+    position: static;
+  }
+}
+.explica {
+  padding: 8px 4px 2px;
+  color: var(--suave);
+  font-size: 12px;
+}
+
+/* ---- Mural */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  padding: 6px 12px 10px 4px;
+}
+.numeros > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.numeros dd {
+  color: #fff;
+  font-size: 34px;
+  font-weight: 200;
+  line-height: 1.15;
+}
+.numeros dt {
+  color: var(--suave);
+  font-size: 15px;
+}
+.ordens {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--risco);
+}
+.ordens > * {
+  margin-bottom: -1px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--suave);
+  white-space: nowrap;
+}
+.ordens > *:hover {
+  color: #fff;
+}
+.ordens > [aria-current],
+.ordens > [aria-pressed="true"] {
+  border-color: var(--azul);
+  color: #fff;
+}
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.cartao {
+  transition: background-color 0.12s;
+}
+.cartao img {
+  transition: filter 0.12s;
+}
+.cartao:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.cartao:hover img {
+  filter: brightness(1.12);
+}
+.ano {
+  padding: 18px 4px 8px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 200;
+}
+.ano span {
+  margin-left: 8px;
+  color: var(--suave);
+  font-size: 14px;
+  font-weight: 400;
+}
+section:first-of-type > .ano {
+  padding-top: 4px;
+}
+.vazio {
+  padding: 48px 12px;
+  text-align: center;
+}
+
+/* ---- Página da platina */
+.trilha {
+  display: flex;
+  gap: 8px;
+  padding: 18px 2px 12px;
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 300;
+}
+.trilha a {
+  color: #fff;
+}
+.trilha a:hover {
+  color: var(--azul);
+}
+.destaque {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #10141a;
+}
+.heroi {
+  position: relative;
+  aspect-ratio: 1920 / 620;
+  overflow: hidden;
+}
+.heroi.sem-arte {
+  aspect-ratio: auto;
+  height: 170px;
+  background: linear-gradient(160deg, #2b3a4d, #141a22);
+}
+.heroi-arte {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.heroi-arte.borrada {
+  filter: blur(18px) brightness(0.75);
+  transform: scale(1.1);
+}
+.heroi-nome {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  padding: 90px 16px 16px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+}
+.heroi-nome .capa {
+  flex: none;
+  width: 230px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.6);
+}
+.heroi-nome h1 {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.placa {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 66px;
+  padding: 10px 16px;
+  background: #1b222c;
+}
+.placa .fita {
+  width: 26px;
+  margin-right: -10px;
+}
+.placa dt {
+  color: var(--suave);
+  font-size: 12px;
+}
+.placa dd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.placa-conquistas {
+  flex: 1;
+}
+.placa .barra {
+  flex: 1;
+}
+
+.opiniao {
+  display: grid;
+  gap: 14px;
+  padding: 12px;
+}
+.veredito {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.veredito .polegar {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 2px;
+  background: rgb(26 159 255 / 0.2);
+  color: #66c0f4;
+}
+.veredito.nao .polegar {
+  background: rgb(196 76 44 / 0.25);
+  color: #ec7a5c;
+}
+.veredito span {
+  display: grid;
+}
+.veredito b {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.veredito small {
+  color: var(--suave);
+}
+.comentario {
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.notas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.notas > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+}
+.notas dt {
+  color: var(--suave);
+}
+.notas dd {
+  display: contents;
+  color: #fff;
+}
+.notas .barra {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+
+.caminho {
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.caminho svg {
+  overflow: visible;
+}
+.caminho text {
+  fill: var(--suave);
+  font-size: 12px;
+}
+.caminho .grade {
+  stroke: var(--risco);
+}
+.caminho .area {
+  fill: var(--azul);
+  opacity: 0.12;
+}
+.caminho .linha {
+  fill: none;
+  stroke: var(--azul);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.caminho .mira {
+  stroke: rgb(255 255 255 / 0.45);
+}
+.caminho .ponto {
+  fill: var(--azul);
+  stroke: #14181e;
+  stroke-width: 2;
+}
+.caminho .fim {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.dica {
+  position: absolute;
+  top: 10px;
+  display: flex;
+  gap: 10px;
+  width: 230px;
+  padding: 10px;
+  border-radius: 3px;
+  background: #1b222c;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+.dica p {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.dica b {
+  color: #fff;
+}
+.dica small {
+  color: var(--suave);
+}
+
+.conquistas {
+  display: grid;
+  gap: 4px;
+}
+.conquistas li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 9px 12px 9px 10px;
+  background: rgb(255 255 255 / 0.05);
+}
+/* Um risco do tamanho da parte dos jogadores que tem a conquista */
+.parte {
+  position: absolute;
+  inset: auto auto 0 0;
+  height: 2px;
+  background: rgb(255 255 255 / 0.4);
+}
+.rara ~ .parte {
+  background: var(--ouro);
+}
+.conquista-texto {
+  flex: 1;
+  min-width: 0;
+}
+.conquista-texto b {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.conquista-texto p {
+  color: var(--suave);
+  font-size: 13px;
+  text-wrap: pretty;
+}
+.conquista-lado {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  color: var(--suave);
+  font-size: 12px;
+}
+.fechou {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+}
+.fechou .fita {
+  width: 11px;
+}
+
+.mais-rara {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+}
+.mais-rara p {
+  color: var(--suave);
+}
+.mais-rara b {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.ficha {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px 12px;
+}
+.ficha dt {
+  color: var(--suave);
+  font-size: 12px;
+}
+.ficha dd {
+  color: #fff;
+}
+.botoes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.vizinha {
+  margin-bottom: 12px;
+}
+
+.aviso {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 120px 12px;
+  text-align: center;
+}
+.aviso h1 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 300;
+}
+.rodape {
+  width: min(976px, 100%);
+  margin-inline: auto;
+  padding: 24px 14px 40px;
+  color: var(--suave);
+  font-size: 12px;
+}
+
+/* ---- Tela estreita: uma coluna, com o resumo antes do mural */
+@media (max-width: 900px) {
+  .colunas {
+    grid-template: "cima" "principal" "baixo" / minmax(0, 1fr);
+  }
+  .estado {
+    padding: 0 2px 10px;
+  }
+  .anos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-bottom: 14px;
+  }
+  .anos a {
+    gap: 7px;
+    padding: 2px;
+  }
+  .anos a[aria-current] {
+    box-shadow: inset 0 -2px var(--azul);
+  }
+  .perfil {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 22px 28px;
+    padding: 28px 0 24px 14px;
+  }
+  .retrato {
+    width: 112px;
+    height: 112px;
+  }
+  .moldura {
+    inset: -12px;
+    width: 136px;
+    height: 136px;
+  }
+  .placar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: -14px;
+  }
+  .nivel {
+    flex: none;
+    margin: 0 0 0 2px;
+  }
+  .insignia {
+    flex: 1;
+  }
+  .acompanha,
+  .acompanha > :last-child {
+    display: block;
+    position: static;
+  }
+  .platina .lado-cima {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    gap: 0 12px;
+  }
+  .ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .platina .lado-baixo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .perfil {
+    column-gap: 24px;
+  }
+  .retrato {
+    width: 92px;
+    height: 92px;
+  }
+  .moldura {
+    inset: -10px;
+    width: 112px;
+    height: 112px;
+  }
+  .apresenta h1 {
+    font-size: 24px;
+  }
+  .nivel {
+    font-size: 20px;
+    gap: 8px;
+  }
+  .anos {
+    justify-content: space-between;
+    padding-right: 4px;
+  }
+  .anos i {
+    display: none;
+  }
+  .insignia .capa {
+    width: 78px;
+    font-size: 9px;
+  }
+  .insignia {
+    gap: 10px;
+  }
+  .numeros {
+    padding-inline: 4px;
+  }
+  .numeros dd {
+    font-size: 28px;
+  }
+  .numeros dt {
+    font-size: 13px;
+  }
+  .ordens {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .ordens > * {
+    padding: 11px 4px;
+  }
+  .cartoes {
+    gap: 8px;
+  }
+  .linhas a {
+    padding-block: 8px;
+  }
+
+  .trilha {
+    font-size: 15px;
+  }
+  .heroi {
+    aspect-ratio: 16 / 10;
+  }
+  .heroi-nome {
+    gap: 12px;
+    padding: 80px 12px 12px;
+  }
+  .heroi-nome .capa {
+    width: 132px;
+  }
+  .heroi-nome h1 {
+    font-size: 21px;
+  }
+  .placa {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    padding: 12px;
+  }
+  .placa > .fita {
+    display: none;
+  }
+  .platina .lado-cima {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notas {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .conquistas li {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .conquista-texto {
+    flex-basis: calc(100% - 60px);
+  }
+  .conquista-lado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    width: 100%;
+    padding-left: 60px;
+  }
+  .fechou {
+    width: 100%;
+  }
+}
+
+::view-transition-group(capa) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}

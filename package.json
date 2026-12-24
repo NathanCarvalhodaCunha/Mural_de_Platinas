@@ -1,0 +1,21 @@
+{
+  "name": "mural-de-platinas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mural dos jogos que IBLACK platinou, com a cara do perfil da Steam",
+  "scripts": {
+    "dev": "node --watch scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "exemplo": "node scripts/exemplo.mjs",
+    "test": "node --test testes/"
+  },
+  "dependencies": {
+    "@vercel/functions": "4.0.7",
+    "jose": "6.3.1",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

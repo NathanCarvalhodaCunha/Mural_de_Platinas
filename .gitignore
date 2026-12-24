@@ -1,0 +1,9 @@
+node_modules/
+dist/
+servidor/modelo.gerado.js
+.claude/
+.env
+.env.*
+!.env.exemplo
+.vercel/
+*.log
